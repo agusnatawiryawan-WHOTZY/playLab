@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PLAYLAB — Belajar Sambil Bermain</title>
+    <link rel="stylesheet" href="./src/output.css?v=6">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+        rel="stylesheet" />
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.5/dist/cdn.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="containerNavbar relative left-0 right-0 top-0 w-full h-auto" x-data="{open : false}">
+        <nav id="navDekstop" aria-label="Navigasi utama"
+            class="fixed left-0 right-0 top-0 z-50 flex w-full items-center justify-between gap-3 border-b-thick bg-cream px-3 py-3.5 sm:px-6">
+            <a href="#hero" class="shrink-0 font-display text-2xl font-bold sm:text-3xl" aria-label="PLAYLAB, beranda">PLAYLAB</a>
+
+            <ul class="hidden items-center gap-2 min-[900px]:flex">
+                <li><a href="#hero" class="rounded px-2 py-2 text-sm font-extrabold hover:bg-yellow">Beranda</a></li>
+                <li><a href="#about" class="rounded px-2 py-2 text-sm font-extrabold hover:bg-yellow">Tentang</a></li>
+                <li><a href="#features" class="rounded px-2 py-2 text-sm font-extrabold hover:bg-yellow">Fitur</a></li>
+                <li><a href="#testimonials" class="rounded px-2 py-2 text-sm font-extrabold hover:bg-yellow">Testimoni</a></li>
+                <li class="relative" x-data="{ zonesOpen: false }" @keydown.escape.window="zonesOpen = false">
+                    <button type="button" @click="zonesOpen = !zonesOpen" :aria-expanded="zonesOpen.toString()"
+                        class="flex items-center gap-1 rounded px-2 py-2 text-sm font-extrabold hover:bg-yellow">
+                        Jelajahi Zona <span class="material-symbols-rounded text-base">expand_more</span>
+                    </button>
+                    <div x-cloak x-show="zonesOpen" @click.outside="zonesOpen = false"
+                        class="absolute right-0 top-full z-50 mt-2 w-56 rounded-xl border-thick bg-white p-2 shadow-brutal">
+                        <a @click="zonesOpen = false" href="#math-zone" class="block rounded-lg px-3 py-2 text-sm font-bold hover:bg-mint">Zona Matematika</a>
+                        <a @click="zonesOpen = false" href="#code-zone" class="block rounded-lg px-3 py-2 text-sm font-bold hover:bg-blue">Zona Kode</a>
+                        <a @click="zonesOpen = false" href="#brain-zone" class="block rounded-lg px-3 py-2 text-sm font-bold hover:bg-lavender">Zona Nalar</a>
+                        <a @click="zonesOpen = false" href="#create-zone" class="block rounded-lg px-3 py-2 text-sm font-bold hover:bg-pink">Zona Kreasi</a>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="flex shrink-0 items-center gap-2">
+                <a href="#final-cta" class="hidden rounded-lg border-thick bg-yellow px-3 py-2 text-sm font-extrabold shadow-brutal-sm transition-transform hover:translate-y-1 sm:inline-flex">
+                    Masuk / Mulai <span class="material-symbols-rounded ml-1 text-base">north_east</span>
+                </a>
+                <button type="button" id="hamburgerBtn" @click="open = !open" :aria-expanded="open.toString()" aria-controls="navMobile" aria-label="Buka navigasi"
+                    class="flex items-center justify-center rounded-lg border-thick bg-cream p-1.5 shadow-brutal transition-all hover:translate-y-1 hover:bg-yellow min-[900px]:hidden">
+                    <span class="material-symbols-rounded text-[28px]" x-text="open ? 'close' : 'menu'">menu</span>
+                </button>
+            </div>
+        </nav>
+
+        <nav id="navMobile" aria-label="Navigasi mobile" x-cloak x-show="open"
+            @click="if ($event.target.closest('a')) open = false"
+            class="fixed left-0 right-0 top-[62px] z-40 flex max-h-[calc(100vh-62px)] flex-col gap-2 overflow-y-auto border-b-thick bg-cream px-4 py-5 min-[900px]:hidden">
+            <a href="#hero" class="rounded-lg border-thick bg-white px-4 py-3 font-bold shadow-brutal-sm">Beranda</a>
+            <a href="#about" class="rounded-lg border-thick bg-white px-4 py-3 font-bold shadow-brutal-sm">Tentang</a>
+            <a href="#features" class="rounded-lg border-thick bg-white px-4 py-3 font-bold shadow-brutal-sm">Fitur</a>
+            <a href="#testimonials" class="rounded-lg border-thick bg-white px-4 py-3 font-bold shadow-brutal-sm">Testimoni</a>
+            <div class="rounded-lg border-thick bg-white p-3 shadow-brutal-sm">
+                <p class="mb-2 text-xs font-extrabold uppercase tracking-wide">Jelajahi Zona</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="#math-zone" class="rounded-md border-thick bg-mint px-3 py-2 text-sm font-bold">Zona Matematika</a>
+                    <a href="#code-zone" class="rounded-md border-thick bg-blue px-3 py-2 text-sm font-bold">Zona Kode</a>
+                    <a href="#brain-zone" class="rounded-md border-thick bg-lavender px-3 py-2 text-sm font-bold">Zona Nalar</a>
+                    <a href="#create-zone" class="rounded-md border-thick bg-pink px-3 py-2 text-sm font-bold">Zona Kreasi</a>
+                </div>
+            </div>
+            <a href="#final-cta" class="rounded-lg border-thick bg-yellow px-4 py-3 text-center font-extrabold shadow-brutal-sm">Masuk / Mulai</a>
+        </nav>
+
+    </div>
+
+    <header id="hero"
+        class="pt-20 px-4 pb-4 w-full min-h-svh flex flex-col gap-7 min-[768px]:pt-32 min-[768px]:gap-12 min-[1034px]:flex-row  ">
+        <div
+            class="containerTengahTextMain flex flex-col justify-center gap-2.5 min-[1034px]:order-2  min-[1034px]:gap-4">
+
+            <div class="containerHeadHiasan flex  items-center min-[1034px]:gap-12 justify-center">
+                <img src="./assets/matahariNeoBrutalism.png" alt="Ilustrasi matahari"
+                    class="w-14 rotate-6 min-[1034px]:w-32">
+
+                <div
+                    class="roundedHeadHiasan flex items-center transform -rotate-6 bg-coral shadow-brutal rounded-xl py-1.5 px-4 justify-between">
+                    <span class="material-symbols-rounded text-yellow text-base">
+                        kid_star
+                    </span>
+                    <h4 class="ml-2.5 text-base font-medium">
+                        100% SERU
+                    </h4>
+                </div>
+
+                <div class="roundedHeadHiasan ml-2 bg-mint px-4 py-1.5 rounded-xl shadow-brutal transform rotate-6">
+                    <h4 class="text-base">TERUS PENASARAN</h4>
+                </div>
+            </div>
+
+            <div class="containerContent text-center flex flex-col gap-4">
+                <div class="hero-title-line flex items-center justify-center gap-2">
+                    <h1 class="font-bold text-4xl min-[1034px]:text-[clamp(3.25rem,5vw,5.25rem)]">BELAJAR</h1>
+                    <h1 class="text-4xl bg-yellow py-1 px-2 font-bold rounded-xl -rotate-2 min-[1034px]:text-[clamp(3.25rem,5vw,5.25rem)]">
+                        SESUATU.</h1>
+                </div>
+
+                <div class="hero-title-line flex items-center justify-center gap-2">
+                    <h1 class="font-bold text-4xl text-shadow-lg text-shadow-coral min-[1034px]:text-[clamp(3.25rem,5vw,5.25rem)]">BERMAIN</h1>
+                    <h1 class="text-4xl bg-lavender py-1 px-2 font-bold rounded-xl rotate-2 min-[1034px]:text-[clamp(3.25rem,5vw,5.25rem)]">
+                        APA SAJA!</h1>
+                </div>
+
+                <p class="text-base font-medium">
+                    Ini tentang menjelajahi angka, menulis kode, memecahkan teka-teki, dan membiarkan imajinasi berkembang bebas.
+                </p>
+
+                <div
+                    class="containerBtnContent flex items-center flex-wrap gap-5 justify-center min-[768px]:mt-3 min-[768px]:flex-col">
+                    <button type="button" id="btnJumpToPlay"
+                        class="w-full
+                    transition-all ease-in-out duration-100 bg-yellow rounded-[5px] shadow-brutal-md flex gap-2.5 items-center justify-center py-4 px-6 hover:shadow hover:translate-y-1 min-[768px]:max-w-3xl">
+                        <h4 class="font-semibold text-lg">MASUK KE PLAYLAB</h4>
+                        <span class="material-symbols-rounded text-base font-medium">
+                            north_east
+                        </span>
+                    </button>
+
+                    <div class="containerFlex flex min-[768px]:items-center gap-3.5 min-[1034px]:gap-8">
+                        <a href="#">
+                            <h4 class="font-semibold flex items-center gap-2 border-b-thick text-base">
+                                JELAJAHI LEBIH JAUH
+                                <span class="material-symbols-rounded text-xs">
+                                    arrow_downward
+                                </span>
+                            </h4>
+
+                        </a>
+
+                        <h5 class="hiasanContentBottom bg-yellow py-2  px-4 rounded-xl shadow-brutal rotate-3">
+                            NAIK LEVEL!
+                        </h5>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div
+            class="containerLeft flex flex-col gap-8 min-[768px]:gap-16 min-[768px]:w-full min-[768px]:items-center min-[768px]:justify-center min-[1034px]:order-1 min-[1034px]:justify-between">
+
+            <div class="containerTopLeft bg-blue flex flex-col shadow-brutal-md gap-3.5 p-4 transform -rotate-[4deg] rounded-[15px]">
+
+                <div class=" containerTopLefthead flex justify-between items-center ">
+                    <div class=" containerTopHeadJudul flex items-center gap-2">
+                <span
+                    class="iconPHI bg-yellow w-4 h-4 p-3.5 flex items-center justify-center border-thick rounded-[15px]">
+                    π
+                </span>
+                <h4 class="text-2xl">Zona Matematika</h4>
+            </div>
+
+            <span class="bg-white border-thin rounded-[10px] w-4 h-4 p-4 flex items-center justify-center text-xs">
+                #1
+            </span>
+        </div>
+
+        <div class="containerTopBody flex items-center justify-between w-full bg-white p-3.5 rounded-[15px]">
+            <p class="text-sm">
+                3 + 4 = 7
+            </p>
+            <h4 class="bg-lime text-sm font-medium py-1 px-2 rounded-[10px] border-thin">BENAR</h4>
+        </div>
+
+        <div class="containerTopLeftBottom flex items-center justify-between">
+            <span class="bg-yellow w-12 h-12 border-thick rounded-[10px] flex items-center justify-center">
+                <span class="material-symbols-rounded text-xl leading-none">
+                    functions
+                </span>
+            </span>
+            <span class="bg-coral w-12 h-12 border-thick rounded-[10px] flex items-center justify-center">
+                <span class="material-symbols-rounded text-xl">
+                    add
+                </span>
+            </span>
+
+            <span class="bg-lavender w-12 h-12 border-thick rounded-[10px] flex items-center justify-center">
+                    <span
+                        class=" material-symbols-rounded text-xl">
+                all_inclusive
+            </span>
+            </span>
+
+            <span class="bg-white w-12 h-12 border-thick rounded-[10px] flex items-center justify-center">
+                45
+            </span>
+        </div>
+
+
+        </div>
+
+        <div class="containerBottomLeft flex flex-col bg-mint rounded-[15px] shadow-brutal-md gap-3.5 p-4 transform rotate-[4deg]">
+                <div class=" containerBottomlLeftJudul flex items-center justify-between">
+            <div class="containerFlexRoundedTerminal flex items-center gap-1.5">
+                <div class="roundedTerminal w-4 h-4 bg-red-600 rounded-full"></div>
+                <div class="roundedTerminal w-4 h-4 bg-yellow rounded-full"></div>
+                <div class="roundedTerminal w-4 h-4 bg-blue rounded-full"></div>
+            </div>
+
+            <h4 class="text-2xl">Zona Kode</h4>
+        </div>
+
+        <div class="containerBottomLeftBody w-full bg-black rounded-[10px] p-4">
+            <p class="text-white"><span class="text-lavender">fn</span> <span class="text-yellow">spark</span>()
+                {
+                <br>
+                <span class="text-blue"> ulangi</span> (5) => <span class="text-red-600">"BERMAIN!"</span>
+                <br>
+                }
+            </p>
+        </div>
+
+        <div class="containerBottomLeftBottom flex items-center justify-between">
+            <h4 class="text-base">AREA UJI COBA</h4>
+            <button type="button"
+                class="bg-yellow flex items-center gap-1 py-1.5 px-3 rounded-[8px] border-thick font-bold text-base">
+                JALANKAN
+                <span class="material-symbols-rounded text-base">
+                    play_arrow
+                </span>
+            </button>
+        </div>
+
+        </div>
+        </div>
+
+
+        <div
+            class="containerRight flex flex-col gap-8 min-[768px]:gap-16 min-[768px]:w-full min-[768px]:items-center min-[768px]:justify-center min-[1034px]:order-3 min-[1034px]:justify-between max-[1280px]:order-1">
+            <div
+                class="containerRigthTop bg-lavender flex flex-col gap-3.5 shadow-brutal-md rounded-[15px] p-4 transform -rotate-[6px]">
+                <div class="containerRightTopJudul flex items-center justify-between">
+                    <h4 class="text-2xl">
+                        Zona Nalar
+                    </h4>
+                    <span class="bg-yellow w-5 h-5 p-5 rounded-full border-thick flex items-center justify-center">
+                        <span class="material-symbols-rounded font-semibold text-xl">
+                            question_mark
+                        </span>
+                    </span>
+
+
+                </div>
+
+                <div
+                    class="containerRigthTopBody flex items-center justify-between  bg-white rounded-[10px] border-thick py-2 px-4">
+                    <svg xmlns="http://w3.org" viewBox="0 0 120 120" width="40" height="40">
+                        <path d="M 20 35 
+       H 45 
+       A 15 15 0 1 1 75 35 
+       H 95 
+       V 60 
+       A 15 15 0 1 1 95 90 
+       V 110 
+       H 20 
+       Z" fill="#FFD54F" stroke="#1A1614" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+                    </svg>
+
+                    <div class="containerContentRigthTopBody">
+                        <p class="font-semibold text-sm">POLA #12</p>
+                        <h4 class="font-bold text-xl">JIKA A => B</h4>
+                    </div>
+                </div>
+
+                <div class="containerRigthTopBottomSection flex w-full gap-2 items-center">
+                    <button type="button"
+                        class="w-[50%] bg-red-600 rounded-[10px] font-semibold py-2.5 px-4 border-thick">
+                        DAN
+                    </button>
+                    <button type="button" class="w-[50%] bg-mint font-semibold rounded-[10px] py-2.5 px-4 border-thick">
+                        ATAU EKSKLUSIF
+                    </button>
+                </div>
+            </div>
+
+            <div class="containerRightBottom bg-coral flex flex-col gap-3.5 shadow-brutal-md rounded-[15px] p-4 transform rotate-[6px]">
+                <div class=" containerRightBottomJudul flex items-center justify-between ">
+                    <h4 class=" text-2xl">Zona Kreasi</h4>
+                <p
+                    class="bg-yellow min-w-5 h-5 p-4 rounded-[10px] border-thick flex items-center justify-center font-semibold">
+                    SANGGAR</p>
+            </div>
+            <div
+                class="containerRightBottomBody flex items-center justify-between  bg-white rounded-[10px] border-thick py-2 px-4">
+                <div class="containerPattern flex flex-col gap-2">
+                    <div class="lineBody w-12 h-1 bg-black"></div>
+                    <div class="roundedBody w-4 h-4  rounded-full bg-yellow"></div>
+                    <div class="squareBody w-6 h-6  bg-blue border-thick"></div>
+                </div>
+                <p class="font-semibold text-sm tracking-tight">SKETSA</p>
+            </div>
+
+            <div class="containerRightBottomFooter flex items-center justify-between">
+                <div class="flexColorPallet flex gap-1.5 items-center">
+                    <div class="roundedPalletYellow w-2 h-2 p-4 rounded-full bg-yellow"></div>
+                    <div class="roundedPalletBlue w-2 h-2 p-4 rounded-full bg-blue"></div>
+                    <div class="roundedPalletGreen w-2 h-2 p-4 rounded-full bg-mint"></div>
+                    <div class="roundedPalletPurple w-2 h-2 p-4 rounded-full bg-lavender"></div>
+                </div>
+                <p class="text-sm font-semibold tracking-tight ">GAMBAR & KREASI ULANG</p>
+            </div>
+
+        </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="w-full px-3.5 py-10 md:px-6 md:py-16">
+            <div class="mx-auto grid w-full max-w-[1180px] gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(280px,1fr)]">
+                <div class="grid gap-5 sm:grid-cols-[minmax(0,1fr)_300px] lg:col-span-full lg:row-start-1 lg:min-h-[360px]">
+                    <article class="flex min-h-[360px] flex-col rounded-[18px] border-thick bg-white p-5 shadow-brutal-md sm:p-6 lg:min-h-[360px] lg:p-5">
+                        <div class="flex items-start justify-between gap-4 border-b-thick pb-5 lg:pb-2">
+                            <div class="flex flex-wrap gap-2.5">
+                                <span class="rounded-full border-thick bg-coral px-3 py-1.5 text-xs font-extrabold uppercase shadow-brutal-sm">Belajar tanpa bosan</span>
+                                <span class="rounded-full border-thick bg-lime px-3 py-1.5 text-xs font-extrabold uppercase shadow-brutal-sm">100% praktik langsung</span>
+                            </div>
+                            <img src="./assets/neoBrutalismStar2.png" alt="" class="w-12 shrink-0 sm:w-16">
+                        </div>
+
+                        <h2 class="mt-5 max-w-[690px] text-[clamp(2.25rem,3.2vw,3.25rem)] font-bold uppercase leading-[0.92] tracking-[-0.055em] lg:mt-3 lg:text-[2.25rem]">
+                            Bukan ruang kelas
+                            <span class="inline-block -rotate-1 rounded-[8px] border-thick bg-yellow px-3 py-1 shadow-brutal-sm">biasa.</span>
+                        </h2>
+
+                        <div class="mt-auto pt-7 lg:pt-3">
+                            <h3 class="text-xl font-bold sm:text-2xl lg:text-base">Taman Bermain untuk Pikiran Penuh Rasa Ingin Tahu</h3>
+                            <p class="mt-2 max-w-[650px] text-sm font-semibold leading-relaxed lg:mt-1 lg:text-[11px] lg:leading-[1.35]">
+                                <strong>PLAYLAB</strong> mengubah matematika, pemrograman, dan ide besar menjadi permainan terbuka yang bisa disentuh, diuji, lalu dirakit ulang.
+                            </p>
+                            <div class="mt-5 grid grid-cols-2 gap-3 lg:mt-2">
+                                <div class="rounded-[16px] border-thick bg-cream p-3.5 lg:p-2">
+                                    <h4 class="text-xl font-bold lg:text-base">4 Zona</h4>
+                                    <p class="text-xs font-extrabold uppercase lg:text-[9px]">Dirancang untuk bermain</p>
+                                </div>
+                                <div class="rounded-[16px] border-thick bg-coral p-3.5 lg:p-2">
+                                    <h4 class="text-xl font-bold lg:text-base">Lab Terbuka</h4>
+                                    <p class="text-xs font-extrabold uppercase lg:text-[9px]">Untuk semua usia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <aside class="flex min-h-[360px] flex-col rounded-[18px] border-thick bg-lavender p-4 shadow-brutal-md lg:min-h-[360px]">
+                        <div class="relative min-h-[270px] flex-1 rounded-[12px] border-thick bg-[url('../assets/PLAYLABILLUSTRASIABOUT.jpeg')] bg-cover bg-center lg:min-h-[180px]">
+                            <span class="absolute -right-2 -top-5 rotate-6 rounded-[12px] border-thick bg-coral px-3 py-2 text-sm font-extrabold shadow-brutal">PIKIR. COBA. BERMAIN.</span>
+                        </div>
+                        <div class="flex items-end justify-between gap-3 pt-4">
+                            <span class="text-xs font-extrabold uppercase">Ilustrasi 01 // PLAYLAB</span>
+                            <span class="-rotate-3 rounded-full border-thick bg-yellow px-3 py-1.5 text-xs font-extrabold uppercase">Teruji di lab</span>
+                        </div>
+                    </aside>
+                </div>
+
+                <aside class="lg:col-start-2 lg:row-start-2 lg:h-full">
+                    <div class="mb-3 flex items-center justify-between rounded-full border-thick bg-white px-3 py-2 shadow-brutal">
+                        <span class="-rotate-2 rounded-full bg-yellow px-2.5 py-1 text-[11px] font-extrabold uppercase">Filosofi kami</span>
+                        <h3 class="text-base font-bold">Cara Kami Bermain</h3>
+                    </div>
+                    <div class="grid gap-3">
+                        <article class="min-h-[120px] rounded-[16px] border-thick bg-white p-3 shadow-brutal lg:h-[170px] lg:min-h-0 lg:p-2.5">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-full border-thick bg-yellow text-sm font-extrabold">01</span>
+                            <h4 class="mt-2 text-lg font-bold lg:mt-1 lg:text-base">Terus Penasaran</h4>
+                            <p class="mt-1 text-xs font-semibold leading-relaxed">Ajukan pertanyaan aneh dan jadikan setiap <em>"bagaimana jika?"</em> sebagai bahan percobaan.</p>
+                        </article>
+                        <article class="min-h-[120px] rounded-[16px] border-thick bg-white p-3 shadow-brutal lg:h-[170px] lg:min-h-0 lg:p-2.5">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-full border-thick bg-mint text-sm font-extrabold">02</span>
+                            <h4 class="mt-2 text-lg font-bold lg:mt-1 lg:text-base">Belajar dengan Mencoba</h4>
+                            <p class="mt-1 text-xs font-semibold leading-relaxed">Lewati slide pasif. Sentuh, coba, rusak, dan bangun ulang ide dengan tanganmu sendiri.</p>
+                        </article>
+                        <article class="min-h-[120px] rounded-[16px] border-thick bg-white p-3 shadow-brutal lg:h-[170px] lg:min-h-0 lg:p-2.5">
+                            <span class="flex h-9 w-9 items-center justify-center rounded-full border-thick bg-coral text-sm font-extrabold">03</span>
+                            <h4 class="mt-2 text-lg font-bold lg:mt-1 lg:text-base">Berkreasi Lebih</h4>
+                            <p class="mt-1 text-xs font-semibold leading-relaxed">Ubah rasa ingin tahu menjadi permainan mini, eksperimen visual, dan karya yang bisa dibagikan.</p>
+                        </article>
+                    </div>
+                </aside>
+
+                <div id="playground" class="lg:col-start-1 lg:row-start-2">
+                    <div class="mb-4 flex items-center justify-between gap-3 rounded-full border-thick bg-white px-4 py-3 shadow-brutal">
+                        <span class="rounded-full border-thick bg-yellow px-3 py-1.5 text-xs font-extrabold uppercase">Taman bermain kami</span>
+                        <h3 class="text-lg font-bold sm:text-2xl">Jelajahi Empat Zona</h3>
+                        <span class="hidden text-2xl sm:block" aria-hidden="true">〰</span>
+                    </div>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <article id="math-zone" class="relative flex min-h-[190px] flex-col overflow-hidden rounded-[18px] border-thick bg-mint p-4 shadow-brutal lg:min-h-[210px] lg:p-3.5">
+                            <div class="absolute -right-8 -top-8 h-24 w-24 rounded-full border-thick bg-yellow/70"></div>
+                            <div class="relative flex items-start justify-between">
+                                <span class="rounded-full border-thick bg-white px-3 py-1.5 text-xs font-extrabold uppercase">Zona 01 // Matematika</span>
+                                <span class="flex h-12 w-12 items-center justify-center rounded-full border-thick bg-white shadow-brutal-sm"><span class="material-symbols-rounded text-2xl">calculate</span></span>
+                            </div>
+                            <div class="relative mt-auto border-t-thick pt-4">
+                                <h4 class="text-3xl font-bold lg:text-2xl">Zona Matematika</h4>
+                                <p class="mt-2 text-sm font-semibold leading-relaxed lg:mt-1 lg:text-xs">Ubahlah angka menjadi pola visual, teka-teki geometri, dan permainan peluang yang bisa dilihat serta dibentuk.</p>
+                            </div>
+                            <div class="relative mt-4 flex items-center justify-between border-t-thick pt-3">
+                                <div class="flex gap-2"><span class="rounded-full border-thick bg-white px-2.5 py-1 text-xs font-bold">Geometri</span><span class="rounded-full border-thick bg-yellow px-2.5 py-1 text-xs font-bold">Teka-teki</span></div>
+                                <span class="material-symbols-rounded">north_east</span>
+                            </div>
+                        </article>
+
+                        <article id="code-zone" class="relative flex min-h-[190px] flex-col overflow-hidden rounded-[18px] border-thick bg-blue p-4 shadow-brutal lg:min-h-[210px] lg:p-3.5">
+                            <div class="absolute bottom-5 right-5 grid grid-cols-3 gap-1.5 opacity-40" aria-hidden="true">
+                                <span class="h-3 w-3 border-thick bg-white"></span><span class="h-3 w-3 border-thick bg-white"></span><span class="h-3 w-3 border-thick bg-white"></span>
+                                <span class="h-3 w-3 border-thick bg-white"></span><span class="h-3 w-3 border-thick bg-white"></span><span class="h-3 w-3 border-thick bg-white"></span>
+                            </div>
+                            <div class="relative flex items-start justify-between">
+                                <span class="rounded-full border-thick bg-white px-3 py-1.5 text-xs font-extrabold uppercase">Zona 02 // Kode</span>
+                                <span class="flex h-12 w-12 items-center justify-center rounded-full border-thick bg-white shadow-brutal-sm"><span class="material-symbols-rounded text-2xl">code</span></span>
+                            </div>
+                            <div class="relative mt-auto border-t-thick pt-4">
+                                <h4 class="text-3xl font-bold lg:text-2xl">Zona Kode</h4>
+                                <p class="mt-2 text-sm font-semibold leading-relaxed lg:mt-1 lg:text-xs">Bangun mainan interaktif, gambar coretan generatif, dan permainan mini dari sistem sederhana yang langsung terasa hidup.</p>
+                            </div>
+                            <div class="relative mt-4 flex items-center justify-between border-t-thick pt-3">
+                                <span class="text-xs font-extrabold uppercase">Sistem yang seru</span><span class="material-symbols-rounded">north_east</span>
+                            </div>
+                        </article>
+
+                        <article id="brain-zone" class="relative flex min-h-[190px] flex-col overflow-hidden rounded-[18px] border-thick bg-lavender p-4 shadow-brutal lg:min-h-[190px] lg:p-3.5">
+                            <span class="absolute right-4 top-16 h-16 w-16 rotate-12 rounded-[10px] border-thick bg-pink" aria-hidden="true"></span>
+                            <div class="relative flex items-start justify-between">
+                                <span class="rounded-full border-thick bg-white px-3 py-1.5 text-xs font-extrabold uppercase">Zona 03 // Nalar</span>
+                                <span class="flex h-12 w-12 items-center justify-center rounded-full border-thick bg-white shadow-brutal-sm"><span class="material-symbols-rounded text-2xl">psychology</span></span>
+                            </div>
+                            <div class="relative mt-auto border-t-thick pt-4">
+                                <h4 class="text-3xl font-bold lg:text-2xl">Zona Nalar</h4>
+                                <p class="mt-2 text-sm font-semibold leading-relaxed lg:mt-1 lg:text-xs">Latih cara berpikir lateral lewat teka-teki ruang, paradoks visual, dan misteri kecil dari kehidupan sehari-hari.</p>
+                            </div>
+                            <div class="relative mt-4 flex items-center justify-between border-t-thick pt-3">
+                                <span class="text-xs font-extrabold uppercase">Berpikir lateral</span><span class="material-symbols-rounded">north_east</span>
+                            </div>
+                        </article>
+
+                        <article id="create-zone" class="relative flex min-h-[190px] flex-col overflow-hidden rounded-[18px] border-thick bg-pink p-4 shadow-brutal lg:min-h-[190px] lg:p-3.5">
+                            <div class="absolute right-6 top-16 h-14 w-14 rotate-45 rounded-[8px] border-thick bg-coral" aria-hidden="true"></div>
+                            <div class="relative flex items-start justify-between">
+                                <span class="rounded-full border-thick bg-white px-3 py-1.5 text-xs font-extrabold uppercase">Zona 04 // Kreasi</span>
+                                <span class="flex h-12 w-12 items-center justify-center rounded-full border-thick bg-white shadow-brutal-sm"><span class="material-symbols-rounded text-2xl icon-filled">kid_star</span></span>
+                            </div>
+                            <div class="relative mt-auto border-t-thick pt-4">
+                                <h4 class="text-3xl font-bold lg:text-2xl">Zona Kreasi</h4>
+                                <p class="mt-2 text-sm font-semibold leading-relaxed lg:mt-1 lg:text-xs">Padukan warna, suara, dan gerak untuk menciptakan majalah digital, alat musik unik, atau prototipe yang bisa dibagikan.</p>
+                            </div>
+                            <div class="relative mt-4 flex items-center justify-between border-t-thick pt-3">
+                                <div class="flex gap-2"><span class="rounded-full border-thick bg-white px-2.5 py-1 text-xs font-bold">Majalah digital</span><span class="rounded-full border-thick bg-coral px-2.5 py-1 text-xs font-bold">Mainan suara</span></div>
+                                <span class="material-symbols-rounded">north_east</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="relative col-span-full overflow-hidden rounded-[18px] border-thick bg-yellow p-5 shadow-brutal-md sm:p-8 lg:min-h-[175px] lg:p-5">
+                    <div class="absolute right-[-35px] top-[-35px] h-28 w-28 rotate-12 rounded-[18px] border-thick bg-blue"></div>
+                    <div class="relative flex flex-col items-start justify-between gap-7 md:flex-row md:items-end">
+                        <div class="max-w-[780px]">
+                            <p class="mb-3 inline-flex items-center gap-2 rounded-full border-thick bg-white px-3 py-1.5 text-xs font-extrabold uppercase"><span class="h-2.5 w-2.5 rounded-full border-thick bg-coral"></span>Terbuka untuk semua yang penasaran</p>
+                            <h2 class="max-w-[760px] text-[clamp(2.75rem,7vw,5.75rem)] font-bold uppercase leading-[0.88] tracking-[-0.055em] lg:text-[3.25rem]">Siap Bermain<br>dengan Ide?</h2>
+                            <p class="mt-5 max-w-[620px] text-base font-semibold sm:text-lg lg:mt-3 lg:text-sm">Masuk ke lab, pilih zona yang membuatmu penasaran, dan mulai membuat sesuatu yang tak terduga hari ini.</p>
+                        </div>
+                        <div class="flex w-full flex-col gap-3 md:w-auto md:min-w-[240px]">
+                            <a href="#playground" class="flex items-center justify-center gap-2 rounded-[12px] border-thick bg-ink px-5 py-4 text-base font-extrabold text-white shadow-brutal-sm transition-transform duration-200 hover:-translate-y-1"><span class="material-symbols-rounded text-yellow">electric_bolt</span>Masuk ke Taman Bermain</a>
+                            <a href="#about" class="flex items-center justify-center rounded-[12px] border-thick bg-white px-5 py-3 text-sm font-extrabold shadow-brutal-sm transition-transform duration-200 hover:-translate-y-1">Jelajahi Semua Zona</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about-legacy" hidden>
+
+            <div class="containerGridTopLeft bg-white shadow-brutal p-4 rounded-[10px]">
+                <div class="containerTopLeftHeader flex flex-col gap-4 border-b-thick">
+                    <div class="containerFlexRoundedHeader flex items-center justify-between">
+                        <div class="containerRounded flex items-center gap-3.5 flex-wrap">
+                            <span class="bg-coral font-semibold py-2 px-3 rounded-[15px] shadow-brutal text-xs">
+                                TANPA CERAMAH MEMBOSANKAN
+                            </span>
+                            <span class="bg-lime font-semibold py-2 px-3 rounded-[15px] shadow-brutal text-xs">
+                                100% PRAKTIK LANGSUNG
+                            </span>
+                        </div>
+                        <img src="./assets/neoBrutalismStar2.png" alt="Ilustrasi bintang" class="w-14">
+                    </div>
+                    <h2 class="text-4xl leading-14 mb-4">
+                        BUKAN RUANG KELAS <span class="bg-yellow py-2 px-4 shadow-brutal-sm">BIASA</span> BAGIMU.
+                    </h2>
+                </div>
+
+                <div class="containerBottomTopLeft flex flex-col gap-3.5 py-3">
+                    <div class="containerDeskripsiBottomTopLeft flex flex-col gap-2.5">
+                        <h4 class="font-medium text-2xl">Taman Bermain untuk Pikiran Penuh Rasa Ingin Tahu</h4>
+                        <p class="text-base">Kami meninggalkan meja dan latihan hafalan demi lab kreatif terbuka. Untuk
+                            usia 9 hingga 99,
+                            PLAYLAB mengubah matematika, kode, dan ide besar menjadi mainan yang bisa dicoba, diubah, dan dirakit ulang.
+                        </p>
+                    </div>
+                    <div class="containerRigthBottomTop flex items-center gap-4">
+                        <div
+                            class="roundedBottomRight w-1/2 bg-cream flex flex-col gap-1 p-3.5 rounded-[20px] border-thick">
+                            <h4 class="text-lg">4 Zona</h4>
+                            <p class="text-xs">DIRANCANG UNTUK BERMAIN</p>
+                        </div>
+
+                        <div
+                            class="roundedBottomRight w-1/2 bg-coral flex flex-col gap-1 p-3.5 rounded-[20px] border-thick">
+                            <h4 class="text-lg">Lab Terbuka</h4>
+                            <p class="text-xs">UNTUK SEMUA USIA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="containerAboutTopRight bg-lavender rounded-[10px] shadow-brutal-md p-4
+            flex flex-col gap-3 relative">
+                <div
+                    class="containerImgAboutTopRight relative w-full min-h-72 bg-[url('../assets/PLAYLABILLUSTRASIABOUT.jpeg')] bg-cover bg-center rounded-[15px]">
+                    <span
+                        class="roundedAboutRightTop absolute -top-4 bg-coral py-2 px-3.5 rounded-[15px] shadow-brutal font-bold text-base right-0 rotate-6">
+                        BERPIKIR. MENCOBA. BERMAIN.
+                    </span>
+                </div>
+
+                <div class="containerBottomAboutTopRight flex items-center justify-between">
+                    <span class="text-sm font-bold">
+                        ILUS. 01 // PLAYLAB
+                    </span>
+
+                    <p class="text-base bg-yellow py-1.5 px-4 rounded-[15px] font-bold border-thick -rotate-3">
+                        UJI COBA LAB
+                    </p>
+                </div>
+            </div>
+
+            <div class="containerAboutBodyLeft flex flex-col gap-4">
+
+                <div
+                    class="containerTopAboutBodyLeft flex items-center gap-4 w-full py-2 px-4 border-thick rounded-[30px] shadow-brutal flex-col-reverse">
+                    <span class="bg-yellow py-2 px-3.5 rounded-[30px] font-bold text-sm -rotate-3 ">
+                        TAMAN BERMAIN KAMI
+                    </span>
+                    <h3 class="text-2xl font-semibold">
+                        Empat Zona untuk Dijelajahi
+                    </h3>
+                </div>
+
+                <div class="containerFlexAboutLeftContent flex flex-wrap gap-y-4">
+
+                    <div
+                        class="containerGreenAboutBody w-full bg-mint flex flex-col gap-4 rounded-[15px] border-thick shadow-brutal p-4">
+
+                        <div class="containerFlexGreenAboutBody flex items-center justify-between">
+                            <span class="bg-white py-2 px-3 rounded-[30px] font-semibold border-thick text-sm">
+                                ZONA 01 // MATEMATIKA
+                            </span>
+                            <span
+                                class="containerIcon bg-white shadow-brutal-sm border-thick flex justify-center items-center rounded-full p-2">
+                                <span class="material-symbols-rounded text-xl">
+                                    calculate
+                                </span>
+                            </span>
+                        </div>
+
+                        <div class="containerJudulAndDeskripsi flex flex-col gap-3.5 pb-5 border-b-thick">
+                            <h4 class="text-2xl font-semibold">Matematika</h4>
+                            <p class="text-base font-semibold">Ubah angka menjadi pola visual, teka-teki geometri, dan
+                                permainan peluang yang bisa
+                                kamu
+                                lihat dan bentuk.</p>
+                        </div>
+
+                        <div class="containerFooterGreenAboutBodyLeft flex items-center justify-between flex-wrap">
+                            <div class="containerFlexBtnGreen flex items-center gap-4">
+                                <button type="button"
+                                    class="bg-white py-2 px-3.5 rounded-[30px] border-thick font-semibold text-sm">
+                                    GEOMETRI
+                                </button>
+                                <button type="button"
+                                    class="bg-yellow py-2 px-3.5 rounded-[30px] border-thick font-semibold text-sm">
+                                    TEKA-TEKI
+                                </button>
+                            </div>
+
+                            <a href="#" class="text-base">
+                                <span class="material-symbols-rounded ">
+                                    north_east
+                                </span>
+                            </a>
+
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        class="containerContentAboutBody w-[40%] bg-blue p-3.5 rounded-[30px] border-thick shadow-brutal flex flex-col gap-3">
+                        <div class="containerFlexContentAboutBody flex items-center justify-between">
+                            <span class="bg-white py-1.5 px-3 rounded-full border-thick text-xs font-semibold">
+                                ZONA 02
+                            </span>
+                            <span
+                                class="containerIcon bg-white rounded-full border-thick flex justify-center items-center shadow-brutal-sm p-1">
+                                <span class="material-symbols-rounded">
+                                    code_xml
+                                </span>
+                            </span>
+                        </div>
+
+                        <div class="containerJudulAndDeskripsi pb-5 border-b-thick">
+                            <h4 class="text-2xl font-semibold">Kode</h4>
+                            <p class="text-base font-semibold">Bangun mainan interaktif, <br> gambar coretan generatif, dan
+                                <br>permainan mini ringkas tanpa
+                                kerumitan awal.</p>
+                        </div>
+
+                        <div class="containerFooterContentAboutBodyLeft flex items-center justify-between">
+
+                            <span class="text-xs font-semibold tracking-tight ">
+                                SISTEM YANG SERU
+                            </span>
+
+                            <a href="#code-zone" class="text-base">
+                                <span class="material-symbols-rounded">
+                                    north_east
+                                </span>
+                            </a>
+
+
+                        </div>
+
+                    </div>
+
+
+
+
+                    <div class="containerContentAboutBody w-[40%] bg-blue p-3.5 rounded-[30px] border-thick shadow-brutal flex flex-col gap-3">
+
+                        <div class="containerFlexContentAboutBody">
+                            <span>
+                                ZONA 03
+                            </span>
+                            <span class="containerIcon">
+                                <span class="material-symbols-rounded">
+                                    electric_bolt
+                                </span>
+                            </span>
+                        </div>
+
+                        <div class="containerJudulAndDeskripsi">
+                            <h4>Nalar</h4>
+                            <p>Asah berpikir lateral lewat teka-teki ruang, paradoks visual, dan misteri halus dalam
+                                kehidupan sehari-hari.</p>
+                        </div>
+
+                        <div class="containerFooterGreenAboutBodyLeft">
+
+                            <span>
+                                BERPIKIR LATERAL
+                            </span>
+
+                            <span class="material-symbols-rounded">
+                                north_east
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="containerContentAboutBody">
+                        <div class="containerFlexContentAboutBody">
+                            <span>
+                                ZONA 04 // KREASI
+                            </span>
+                            <span class="containerIcon">
+                                <span class="material-symbols-rounded">
+                                    star_rate
+                                </span>
+                            </span>
+                        </div>
+
+                        <div class="containerJudulAndDeskripsi">
+                            <h4>Zona Kreasi</h4>
+                            <p>Padukan warna, suara, dan gerak untuk membuat majalah digital, alat musik unik, serta prototipe
+                                yang bisa dibagikan.</p>
+                        </div>
+
+                        <div class="containerFooterContentAboutBodyLeft">
+
+                            <div class="containerFlexFooter">
+                                <span>
+                                    MAJALAH DIGITAL
+                                </span>
+                                <span>
+                                    MAINAN SUARA
+                                </span>
+                            </div>
+
+                            <span class="material-symbols-rounded">
+                                north_east
+                            </span>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="containerAboutBodyRight bg-amber-100">
+                <div class="containerHeadAboutBodyRigthContent">
+                    <span>
+                        FILOSOFI KAMI
+                    </span>
+                    <div class="containerFleaxHead">
+                        <h3>Cara Kami Bermain</h3>
+                        <span class="square"></span>
+                    </div>
+                </div>
+
+                <div class="containerWrapperContentAbotBodyRightContent">
+                    <div class="roundedContentAboutBodyRight">
+                        <span>01</span>
+                        <div class="nameDeskripsiContentRight">
+                            <h3>Terus Penasaran</h3>
+                            <p>Ajukan pertanyaan unik dan jadikan setiap "bagaimana jika?" sebagai percikan penemuan.</p>
+                        </div>
+                    </div>
+
+                    <div class="roundedContentAboutBodyRight">
+                        <span>02</span>
+                        <div class="nameDeskripsiContentRight">
+                            <h3>Belajar dengan Mencoba</h3>
+                            <p>Lewati materi pasif. Sentuh, uji, dan coba ide langsung dengan tanganmu sendiri.</p>
+                        </div>
+                    </div>
+
+                    <div class="roundedContentAboutBodyRight">
+                        <span>03</span>
+                        <div class="nameDeskripsiContentRight">
+                            <h3>Berkreasi Lebih</h3>
+                            <p>Ubah rasa ingin tahu menjadi permainan mini, bukti visual, dan majalah digital yang bisa dibagikan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="containerCtaAbout bg-yellow col-span-full">
+                <div class="containerHeaderCtaAbout">
+                    <div class="containerEyebrow">
+                        <span></span>
+                        <p>
+                            TERBUKA UNTUK SEMUA PIKIRAN PENUH RASA INGIN TAHU</p>
+                    </div>
+                    <img src="./assets/neoBrutalismStar.png" alt="Ilustrasi bintang">
+                </div>
+
+                <div class="containerContentJudlAndDeskripsiCta">
+                    <h2>
+                        SIAP BERMAIN DENGAN IDE?
+                    </h2>
+                    <p>
+                        Masuk ke lab, pilih zona yang menarik minatmu, dan mulai membuat sesuatu
+                        yang menyenangkan dan tak terduga hari ini.
+                    </p>
+                </div>
+
+                <div class="containerJustiftAndFlexFooterCta">
+                    <div class="containerFlexBtnFooter">
+                        <button type="button" id="enterBtn">
+                            <span class="material-symbols-rounded">
+                                electric_bolt
+                            </span>
+                            Masuk ke Taman Bermain
+                        </button>
+
+                        <button type="button" id="exploreBtn">
+                            Jelajahi Semua Zona
+                        </button>
+
+                    </div>
+
+                    <div class="squareBlue"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="how-it-works" aria-labelledby="how-it-works-title" class="px-4 py-16 md:px-8 md:py-24">
+            <div class="mx-auto max-w-[1180px]">
+                <div class="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
+                    <div class="max-w-2xl">
+                        <p class="mb-3 inline-flex -rotate-2 rounded-full border-thick bg-coral px-3 py-1.5 text-xs font-extrabold uppercase">Mulai dari rasa penasaran</p>
+                        <h2 id="how-it-works-title" class="text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">Empat langkah.<br><span class="text-blue">Banyak kemungkinan.</span></h2>
+                    </div>
+                    <p class="max-w-md text-base font-semibold leading-relaxed">Di PLAYLAB, setiap ide dimulai dari rasa ingin tahu—lalu tumbuh saat kamu berani mencoba.</p>
+                </div>
+
+                <div class="relative">
+                    <div aria-hidden="true" class="absolute left-[12%] right-[12%] top-9 hidden border-t-[3px] border-dashed border-ink lg:block"></div>
+                    <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+                        <li class="relative"><a href="#playground" class="block rounded-xl transition-transform duration-200 hover:-translate-y-1 focus-visible:outline">
+                            <span class="relative z-10 flex h-[72px] w-[72px] rotate-[-7deg] items-center justify-center rounded-full border-thick bg-yellow text-2xl font-extrabold shadow-brutal">01</span>
+                            <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.15em]">Langkah 01</p>
+                            <h3 class="mt-1 text-2xl font-bold">Jelajahi</h3>
+                            <p class="mt-2 max-w-xs text-sm font-semibold leading-relaxed">Pilih topik atau zona yang bikin kamu bertanya, “gimana kalau…?”</p>
+                        </a></li>
+                        <li class="relative"><a href="#math-zone" class="block rounded-xl transition-transform duration-200 hover:-translate-y-1 focus-visible:outline">
+                            <span class="relative z-10 flex h-[72px] w-[72px] rotate-[5deg] items-center justify-center rounded-full border-thick bg-coral text-2xl font-extrabold shadow-brutal">02</span>
+                            <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.15em]">Langkah 02</p>
+                            <h3 class="mt-1 text-2xl font-bold">Bermain</h3>
+                            <p class="mt-2 max-w-xs text-sm font-semibold leading-relaxed">Coba tantangan singkat, utak-atik ide, dan temukan caramu sendiri.</p>
+                        </a></li>
+                        <li class="relative"><a href="#features" class="block rounded-xl transition-transform duration-200 hover:-translate-y-1 focus-visible:outline">
+                            <span class="relative z-10 flex h-[72px] w-[72px] rotate-[-4deg] items-center justify-center rounded-full border-thick bg-mint text-2xl font-extrabold shadow-brutal">03</span>
+                            <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.15em]">Langkah 03</p>
+                            <h3 class="mt-1 text-2xl font-bold">Raih</h3>
+                            <p class="mt-2 max-w-xs text-sm font-semibold leading-relaxed">Setiap usaha ikut dihitung. Kumpulkan XP, bintang, dan pencapaian.</p>
+                        </a></li>
+                        <li class="relative"><a href="#why-playlab" class="block rounded-xl transition-transform duration-200 hover:-translate-y-1 focus-visible:outline">
+                            <span class="relative z-10 flex h-[72px] w-[72px] rotate-[6deg] items-center justify-center rounded-full border-thick bg-lavender text-2xl font-extrabold shadow-brutal">04</span>
+                            <p class="mt-5 text-xs font-extrabold uppercase tracking-[0.15em]">Langkah 04</p>
+                            <h3 class="mt-1 text-2xl font-bold">Berkembang</h3>
+                            <p class="mt-2 max-w-xs text-sm font-semibold leading-relaxed">Lihat progresmu, coba strategi baru, lalu naikkan level tantangan.</p>
+                        </a></li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" aria-labelledby="features-title" class="bg-white px-4 py-16 md:px-8 md:py-24">
+            <div class="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+                <div>
+                    <p class="mb-3 inline-flex rotate-2 rounded-full border-thick bg-blue px-3 py-1.5 text-xs font-extrabold uppercase">Progres yang terasa</p>
+                    <h2 id="features-title" class="text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">Main terus,<br><span class="text-coral">naik level.</span></h2>
+                    <p class="mt-5 max-w-xl text-base font-semibold leading-relaxed">Setiap percobaan jadi bagian dari perjalananmu. Pratinjau ini menunjukkan cara PLAYLAB merayakan rasa ingin tahu—bukan dasbor akun sungguhan.</p>
+
+                    <ul class="mt-7 grid grid-cols-2 gap-x-5 gap-y-4">
+                        <li class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-thick bg-yellow"><span class="material-symbols-rounded">bolt</span></span><span><strong class="block font-display text-lg">XP</strong><span class="text-xs font-semibold">Untuk setiap usaha.</span></span></li>
+                        <li class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-thick bg-coral"><span class="material-symbols-rounded">star</span></span><span><strong class="block font-display text-lg">Bintang</strong><span class="text-xs font-semibold">Tanda tantangan selesai.</span></span></li>
+                        <li class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-thick bg-blue"><span class="material-symbols-rounded">trending_up</span></span><span><strong class="block font-display text-lg">Level</strong><span class="text-xs font-semibold">Progres langkah demi langkah.</span></span></li>
+                        <li class="flex items-start gap-3"><span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-thick bg-mint"><span class="material-symbols-rounded">workspace_premium</span></span><span><strong class="block font-display text-lg">Pencapaian</strong><span class="text-xs font-semibold">Momen kecil yang layak dirayakan.</span></span></li>
+                    </ul>
+                </div>
+
+                <div class="relative mx-auto w-full max-w-[560px] rotate-[1deg] rounded-[22px] border-thick bg-lavender p-3 shadow-brutal-lg sm:p-5">
+                    <div aria-hidden="true" class="absolute -right-3 -top-4 z-10 flex h-12 w-12 rotate-12 items-center justify-center rounded-full border-thick bg-yellow shadow-brutal-sm"><span class="material-symbols-rounded">stars</span></div>
+                    <div class="rounded-[16px] border-thick bg-cream p-4 sm:p-5">
+                        <div class="flex items-center justify-between border-b-thick pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="flex h-12 w-12 items-center justify-center rounded-full border-thick bg-pink"><span class="material-symbols-rounded text-3xl">face_6</span></div>
+                                <div><p class="text-[10px] font-extrabold uppercase tracking-widest">Pratinjau profil</p><h3 class="font-display text-xl font-bold">Penjelajah PLAYLAB</h3></div>
+                            </div>
+                            <span class="rounded-full border-thick bg-white px-3 py-1 text-xs font-extrabold">LEVEL 04</span>
+                        </div>
+                        <div class="mt-4 grid grid-cols-3 gap-2">
+                            <div class="rounded-xl border-thick bg-yellow p-3"><p class="text-[10px] font-extrabold uppercase">XP</p><p class="font-display text-2xl font-bold">720</p></div>
+                            <div class="rounded-xl border-thick bg-coral p-3"><p class="text-[10px] font-extrabold uppercase">Bintang</p><p class="font-display text-2xl font-bold">18</p></div>
+                            <div class="rounded-xl border-thick bg-blue p-3"><p class="text-[10px] font-extrabold uppercase">Lencana</p><p class="font-display text-2xl font-bold">06</p></div>
+                        </div>
+                        <div class="mt-4 rounded-xl border-thick bg-white p-3.5">
+                            <div class="flex items-center justify-between gap-3"><p class="text-sm font-extrabold">Menuju Level 05</p><p class="text-xs font-bold">720 / 1.000 XP</p></div>
+                            <div class="mt-2 h-4 overflow-hidden rounded-full border-thick bg-cream"><div class="h-full w-[72%] border-r-thick bg-mint"></div></div>
+                        </div>
+                        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+                            <p class="text-xs font-extrabold uppercase">Pencapaian terbaru</p>
+                            <div class="flex gap-2">
+                                <span class="flex h-10 w-10 items-center justify-center rounded-full border-thick bg-yellow" title="Pemecah pola"><span class="material-symbols-rounded">extension</span></span>
+                                <span class="flex h-10 w-10 items-center justify-center rounded-full border-thick bg-blue" title="Perakit ide"><span class="material-symbols-rounded">build</span></span>
+                                <span class="flex h-10 w-10 items-center justify-center rounded-full border-thick bg-pink" title="Pembuat karya"><span class="material-symbols-rounded">palette</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="px-2 pt-3 text-center text-[10px] font-extrabold uppercase tracking-wider">Ilustrasi konsep — bukan data pengguna</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" aria-labelledby="testimonials-title" class="px-4 py-16 md:px-8 md:py-24">
+            <div class="mx-auto max-w-[1180px]">
+                <div class="mx-auto mb-10 max-w-2xl text-center">
+                    <p class="mb-3 inline-flex -rotate-2 rounded-full border-thick bg-pink px-3 py-1.5 text-xs font-extrabold uppercase">Cerita dari taman bermain</p>
+                    <h2 id="testimonials-title" class="text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">Kata mereka,<br><span class="text-blue">setelah bermain.</span></h2>
+                    <p class="mt-4 text-sm font-semibold">Belum ada testimoni nyata yang dikirimkan. Nama dan cerita hanya akan ditampilkan setelah mendapat izin dari pemiliknya.</p>
+                </div>
+
+                <div class="mx-auto max-w-2xl rounded-[18px] border-thick bg-yellow p-6 text-center shadow-brutal sm:p-8">
+                    <span class="material-symbols-rounded text-4xl" aria-hidden="true">rate_review</span>
+                    <h3 class="mt-2 font-display text-xl font-bold">Cerita pemain akan hadir di sini</h3>
+                    <p class="mt-2 text-sm font-semibold leading-relaxed">Kami hanya memuat pengalaman dari pemain sungguhan dengan nama yang mereka setujui. Belum ada cerita yang tersedia saat ini.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-playlab" aria-labelledby="why-title" class="bg-blue px-4 py-16 md:px-8 md:py-24">
+            <div class="mx-auto max-w-[1180px]">
+                <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+                    <div>
+                        <p class="mb-3 inline-flex rotate-2 rounded-full border-thick bg-white px-3 py-1.5 text-xs font-extrabold uppercase">Bukan sekadar menyelesaikan level</p>
+                        <h2 id="why-title" class="max-w-3xl text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">Belajar dengan cara<br>yang terasa milikmu.</h2>
+                    </div>
+                    <p class="max-w-md text-sm font-bold leading-relaxed">PLAYLAB memberi ruang untuk mencoba, memilih arah, dan tumbuh lewat proses.</p>
+                </div>
+                <div class="grid border-t-thick md:grid-cols-2">
+                    <article class="border-b-thick py-6 md:border-r-thick md:pr-8">
+                        <p class="font-display text-4xl font-bold">01</p><h3 class="mt-2 text-2xl font-bold">Belajar Sambil Bermain</h3>
+                        <p class="mt-2 max-w-lg text-sm font-semibold leading-relaxed">Pahami konsep lewat eksperimen dan tantangan kecil, bukan hanya membaca instruksi.</p>
+                    </article>
+                    <article class="border-b-thick py-6 md:pl-8">
+                        <p class="font-display text-4xl font-bold">02</p><h3 class="mt-2 text-2xl font-bold">Jelajahi dengan Bebas</h3>
+                        <p class="mt-2 max-w-lg text-sm font-semibold leading-relaxed">Pilih zona dan ikuti rasa penasaranmu. Tidak ada satu jalur yang harus sama untuk semua.</p>
+                    </article>
+                    <article class="border-b-thick py-6 md:border-b-0 md:border-r-thick md:pr-8">
+                        <p class="font-display text-4xl font-bold">03</p><h3 class="mt-2 text-2xl font-bold">Tantangan Kecil, Progres Besar</h3>
+                        <p class="mt-2 max-w-lg text-sm font-semibold leading-relaxed">Tantangan yang terjangkau membuat progres terasa nyata, satu percobaan pada satu waktu.</p>
+                    </article>
+                    <article class="py-6 md:pl-8">
+                        <p class="font-display text-4xl font-bold">04</p><h3 class="mt-2 text-2xl font-bold">Kreativitas Tanpa Batas</h3>
+                        <p class="mt-2 max-w-lg text-sm font-semibold leading-relaxed">Gabungkan logika dan imajinasi untuk membuat sesuatu yang benar-benar versimu.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title" class="px-4 py-16 md:px-8 md:py-24">
+            <div class="mx-auto grid max-w-[1180px] gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+                <div>
+                    <p class="mb-3 inline-flex -rotate-2 rounded-full border-thick bg-yellow px-3 py-1.5 text-xs font-extrabold uppercase">Punya pertanyaan?</p>
+                    <h2 id="faq-title" class="text-4xl font-bold uppercase leading-[0.95] tracking-tight sm:text-5xl">Biar jelas<br>sebelum mulai.</h2>
+                    <p class="mt-4 max-w-sm text-sm font-semibold leading-relaxed">Beberapa jawaban singkat untuk membantumu mengenal PLAYLAB.</p>
+                </div>
+                <div class="space-y-3">
+                    <details open class="group rounded-xl border-thick bg-white p-4 shadow-brutal-sm">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">Apa itu PLAYLAB?<span class="material-symbols-rounded transition-transform group-open:rotate-45">add</span></summary>
+                        <p class="mt-3 border-t-thick pt-3 text-sm font-semibold leading-relaxed">PLAYLAB adalah taman bermain belajar interaktif yang menggabungkan permainan, logika, pemrograman, dan kreativitas.</p>
+                    </details>
+                    <details class="group rounded-xl border-thick bg-white p-4 shadow-brutal-sm">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">Siapa yang bisa menggunakan PLAYLAB?<span class="material-symbols-rounded transition-transform group-open:rotate-45">add</span></summary>
+                        <p class="mt-3 border-t-thick pt-3 text-sm font-semibold leading-relaxed">Siapa pun yang penasaran dan ingin belajar sambil mencoba. Setiap zona dirancang untuk eksplorasi dengan ritme masing-masing.</p>
+                    </details>
+                    <details class="group rounded-xl border-thick bg-white p-4 shadow-brutal-sm">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">Apakah PLAYLAB gratis?<span class="material-symbols-rounded transition-transform group-open:rotate-45">add</span></summary>
+                        <p class="mt-3 border-t-thick pt-3 text-sm font-semibold leading-relaxed">Informasi paket dan harga belum ditetapkan. Detailnya akan ditampilkan di sini saat platform siap diluncurkan.</p>
+                    </details>
+                    <details class="group rounded-xl border-thick bg-white p-4 shadow-brutal-sm">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">Apa yang bisa saya lakukan di PLAYLAB?<span class="material-symbols-rounded transition-transform group-open:rotate-45">add</span></summary>
+                        <p class="mt-3 border-t-thick pt-3 text-sm font-semibold leading-relaxed">Jelajahi Zona Matematika, Zona Kode, Zona Nalar, dan Zona Kreasi untuk mencoba tantangan, membuat eksperimen, dan melatih ide.</p>
+                    </details>
+                    <details class="group rounded-xl border-thick bg-white p-4 shadow-brutal-sm">
+                        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-lg font-bold">Apakah saya perlu akun untuk bermain?<span class="material-symbols-rounded transition-transform group-open:rotate-45">add</span></summary>
+                        <p class="mt-3 border-t-thick pt-3 text-sm font-semibold leading-relaxed">Alur akun belum tersedia. Untuk saat ini, tombol bergabung hanya menjadi ajakan menuju area permainan.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section id="final-cta" aria-labelledby="final-cta-title" class="px-4 pb-16 md:px-8 md:pb-24">
+            <div class="relative mx-auto max-w-[1180px] overflow-hidden rounded-[24px] border-thick bg-yellow p-6 shadow-brutal-lg sm:p-10 lg:p-14">
+                <span aria-hidden="true" class="material-symbols-rounded absolute -right-3 -top-7 rotate-12 text-[100px] text-pink sm:text-[140px]">kid_star</span>
+                <div class="relative max-w-3xl">
+                    <p class="mb-4 inline-flex rounded-full border-thick bg-white px-3 py-1.5 text-xs font-extrabold uppercase">Saatnya mulai</p>
+                    <h2 id="final-cta-title" class="text-4xl font-bold uppercase leading-[0.9] tracking-tight sm:text-6xl">Siap membuka<br>rasa ingin tahumu?</h2>
+                    <p class="mt-5 max-w-xl text-base font-semibold leading-relaxed">Pilih satu ide. Coba satu tantangan. Lihat ke mana rasa penasaranmu membawamu.</p>
+                    <a href="#math-zone" class="mt-7 inline-flex items-center gap-2 rounded-xl border-thick bg-ink px-5 py-3.5 font-extrabold text-white shadow-brutal-sm transition-transform hover:translate-y-1">
+                        Mulai perjalananmu <span class="material-symbols-rounded text-yellow">north_east</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t-thick bg-ink px-4 py-10 text-white md:px-8">
+        <div class="mx-auto max-w-[1180px]">
+            <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr]">
+                <div>
+                    <a href="#hero" class="font-display text-3xl font-bold" aria-label="PLAYLAB, kembali ke beranda">PLAYLAB<span class="text-yellow">.</span></a>
+                    <p class="mt-3 max-w-sm text-sm font-semibold leading-relaxed text-white/80">Ruang bermain untuk belajar, menguji ide, dan membuat sesuatu dengan rasa ingin tahu.</p>
+                </div>
+                <nav aria-label="Navigasi footer">
+                    <h2 class="mb-3 font-display text-lg font-bold text-yellow">Jelajahi</h2>
+                    <ul class="space-y-2 text-sm font-semibold text-white/80">
+                        <li><a href="#about" class="hover:text-yellow">Tentang</a></li>
+                        <li><a href="#features" class="hover:text-yellow">Fitur</a></li>
+                        <li><a href="#testimonials" class="hover:text-yellow">Testimoni</a></li>
+                        <li><a href="#faq" class="hover:text-yellow">Tanya Jawab</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Zona bermain">
+                    <h2 class="mb-3 font-display text-lg font-bold text-yellow">Zona Bermain</h2>
+                    <ul class="grid grid-cols-2 gap-2 text-sm font-semibold text-white/80 sm:grid-cols-1">
+                        <li><a href="#math-zone" class="hover:text-mint">Zona Matematika <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="#code-zone" class="hover:text-blue">Zona Kode <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="#brain-zone" class="hover:text-lavender">Zona Nalar <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="#create-zone" class="hover:text-pink">Zona Kreasi <span aria-hidden="true">↗</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="mt-9 flex flex-col gap-2 border-t border-white/30 pt-5 text-xs font-semibold text-white/70 sm:flex-row sm:items-center sm:justify-between">
+                <p>© 2026 PLAYLAB. Dibuat untuk pikiran yang selalu ingin tahu.</p>
+                <a href="#hero" class="inline-flex items-center gap-1 hover:text-yellow">Kembali ke atas <span class="material-symbols-rounded text-sm">arrow_upward</span></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+    <script src="./js/lenis.js"></script>
+</body>
+
+</html>

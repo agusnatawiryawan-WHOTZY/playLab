@@ -1,0 +1,491 @@
+@import "tailwindcss";
+
+/* ========================================
+   1. ROOT / DESIGN TOKENS
+======================================== */
+
+@theme {
+    /* ==============================
+       COLORS
+    ============================== */
+
+    /* Primary */
+    --color-cream: #FFF4DF;
+    --color-ink: #171717;
+    --color-white: #FFFFFF;
+
+    /* Playful */
+    --color-yellow: #FFD84D;
+    --color-coral: #FF7559;
+    --color-blue: #8CCBFF;
+    --color-mint: #B8E6C5;
+    --color-lavender: #D8C2FF;
+    --color-pink: #FFB6D5;
+
+    /* Additional */
+    --color-orange: #FF9F43;
+    --color-lime: #A8D95F;
+    --color-teal: #75D8D0;
+
+    /* Neutral */
+    --color-sand: #E8DDC8;
+    --color-gray: #C9C9C9;
+    --color-muted: #737373;
+    /* ==============================
+       FONTS
+    ============================== */
+
+    --font-display: "Fredoka", sans-serif;
+    --font-body: "Nunito Sans", sans-serif;
+
+    /* ==============================
+       RESPONSIVE FONT SIZES
+    ============================== */
+
+    --text-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.875rem);
+    --text-sm: clamp(0.875rem, 0.82rem + 0.2vw, 1rem);
+    --text-base: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+    --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem);
+    --text-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+    --text-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    --text-3xl: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+    --text-4xl: clamp(2.25rem, 1.7rem + 2vw, 3rem);
+    --text-5xl: clamp(2.75rem, 2rem + 3vw, 4rem);
+    --text-6xl: clamp(3rem, 2rem + 4vw, 5rem);
+    --text-7xl: clamp(3.5rem, 2rem + 5vw, 6rem);
+    --text-8xl: clamp(4rem, 2rem + 6vw, 7rem);
+
+    --border-width-thin: 1px;
+    --border-width-default: 2px;
+    --border-width-thick: 3px;
+    --border-width-heavy: 4px;
+
+    /* ==============================
+       BORDER RADIUS
+    ============================== */
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 20px;
+
+    /* ==============================
+       BOX SHADOW
+    ============================== */
+
+    --shadow-brutal-sm: 3px 3px 0px #171717;
+    --shadow-brutal: 5px 5px 0px #171717;
+    --shadow-brutal-md: 6px 6px 0px #171717;
+    --shadow-brutal-lg: 8px 8px 0px #171717;
+    --shadow-brutal-xl: 10px 10px 0px #171717;
+
+    /* Shadow colored */
+    --shadow-brutal-yellow: 5px 5px 0px #FFD84D;
+    --shadow-brutal-coral: 5px 5px 0px #FF7559;
+}
+
+/* ========================================
+   2. BASE ELEMENTS
+======================================== */
+
+@layer base {
+
+    /* Reset */
+    [x-cloak] {
+        display: none !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 90px;
+    }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--color-cream);
+        color: var(--color-ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 700;
+        line-height: 1.1;
+    }
+
+    p {
+        margin: 0;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    img,
+    video,
+    svg {
+        display: block;
+        max-width: 100%;
+    }
+
+    img {
+        height: auto;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    button,
+    a {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Selection */
+    ::selection {
+        background-color: var(--color-yellow);
+        color: var(--color-ink);
+    }
+
+    /* Focus Accessibility */
+    :focus-visible {
+        outline: 3px solid var(--color-coral);
+        outline-offset: 4px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background-color: var(--color-cream);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: var(--color-ink);
+        border: 2px solid var(--color-cream);
+        border-radius: 10px;
+    }
+}
+
+/* ========================================
+   3. MATERIAL SYMBOLS
+======================================== */
+
+@layer components {
+    .material-symbols-rounded {
+        display: inline-block;
+        font-family: "Material Symbols Rounded";
+        font-style: normal;
+        font-weight: 400;
+        color: inherit;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        white-space: nowrap;
+        direction: ltr;
+        font-feature-settings: "liga";
+        -webkit-font-feature-settings: "liga";
+        -webkit-font-smoothing: antialiased;
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+
+    .material-symbols-rounded.font-medium {
+        font-variation-settings: "FILL" 0, "wght" 500, "GRAD" 0, "opsz" 24;
+    }
+
+    .material-symbols-rounded.font-semibold {
+        font-variation-settings: "FILL" 0, "wght" 600, "GRAD" 0, "opsz" 24;
+    }
+
+    .material-symbols-rounded.font-bold {
+        font-variation-settings: "FILL" 0, "wght" 700, "GRAD" 0, "opsz" 24;
+    }
+
+    .material-symbols-rounded.icon-filled {
+        font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+    }
+
+    .material-symbols-rounded.text-xs {
+        font-size: var(--text-xs);
+    }
+
+    .material-symbols-rounded.text-sm {
+        font-size: var(--text-sm);
+    }
+
+    .material-symbols-rounded.text-base {
+        font-size: var(--text-base);
+    }
+
+    .material-symbols-rounded.text-lg {
+        font-size: var(--text-lg);
+    }
+
+    .material-symbols-rounded.text-xl {
+        font-size: var(--text-xl);
+    }
+
+    .material-symbols-rounded.text-2xl {
+        font-size: var(--text-2xl);
+    }
+
+    .material-symbols-rounded.text-3xl {
+        font-size: var(--text-3xl);
+    }
+
+    .material-symbols-rounded.text-4xl {
+        font-size: var(--text-4xl);
+    }
+}
+
+/* ========================================
+   4. CUSTOM UTILITIES
+======================================== */
+
+@layer utilities {
+
+    /* Neo-Brutalism Shadows */
+    .shadow-brutal {
+        box-shadow: 5px 5px 0 var(--color-ink);
+    }
+
+    .shadow-brutal-sm {
+        box-shadow: 3px 3px 0 var(--color-ink);
+    }
+
+    .shadow-brutal-lg {
+        box-shadow: 8px 8px 0 var(--color-ink);
+    }
+
+    /* Text Outline */
+    .text-outline {
+        color: transparent;
+        -webkit-text-stroke: 1.5px var(--color-ink);
+    }
+
+    /* Dot Background */
+    .playlab-grid {
+        background-image: radial-gradient(var(--color-ink) 1px,
+                transparent 1px);
+        background-size: 20px 20px;
+    }
+}
+
+/* ========================================
+   5. HERO PLAYLAB
+======================================== */
+
+#hero {
+    background:
+        radial-gradient(circle at 50% 20%, rgba(255, 216, 77, 0.12), transparent 22rem),
+        var(--color-cream);
+}
+
+@media (min-width: 1034px) {
+    #hero {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr) 280px;
+        align-items: center;
+        max-width: 1180px;
+        min-height: 650px;
+        margin-inline: auto;
+        padding: 112px 24px 48px;
+        gap: 24px;
+    }
+
+    #hero .containerTengahTextMain {
+        order: 2;
+        align-self: center;
+        width: 100%;
+        max-width: 560px;
+        margin-inline: auto;
+    }
+
+    #hero .containerLeft {
+        order: 1;
+        height: 520px;
+    }
+
+    #hero .containerRight {
+        order: 3;
+        height: 520px;
+    }
+
+    #hero .containerLeft,
+    #hero .containerRight {
+        width: 280px;
+    }
+
+    #hero .containerTopLeft,
+    #hero .containerBottomLeft,
+    #hero .containerRigthTop,
+    #hero .containerRightBottom {
+        width: 280px;
+        min-width: 0;
+        min-height: 222px;
+    }
+
+    #hero .containerTopHeadJudul h4,
+    #hero .containerRightBottomJudul h4 {
+        font-size: 1.2rem;
+    }
+
+    #hero .containerTopLefthead > span:last-child {
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0.5rem;
+    }
+
+    #hero .containerBottomLeftBottom {
+        gap: 0.5rem;
+    }
+
+    #hero .containerBottomLeftBottom h4,
+    #hero .containerBottomLeftBottom button {
+        white-space: nowrap;
+        font-size: 0.75rem;
+    }
+
+    #hero .containerBottomLeftBottom button {
+        padding-inline: 0.5rem;
+    }
+
+    #hero .containerRightBottomJudul > p {
+        padding: 0.5rem;
+        font-size: 0.6875rem;
+    }
+
+    #hero .flexColorPallet > div {
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0;
+    }
+
+    #hero .containerRightBottomFooter > p {
+        white-space: nowrap;
+        font-size: 0.625rem;
+    }
+
+    #hero .hero-title-line {
+        flex-direction: row;
+        gap: 2px;
+        white-space: nowrap;
+    }
+
+    #hero .hero-title-line h1 {
+        font-size: clamp(2rem, 3.5vw, 3.3rem);
+        line-height: 0.94;
+    }
+
+    #hero .containerHeadHiasan {
+        margin-bottom: 4px;
+    }
+}
+
+@media (max-width: 1033px) {
+    #hero {
+        min-height: auto;
+        padding-bottom: 48px;
+    }
+
+    #hero .containerTengahTextMain {
+        width: 100%;
+    }
+
+    #hero .containerLeft,
+    #hero .containerRight {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    #hero .containerLeft > div,
+    #hero .containerRight > div {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 767px) {
+    #navDekstop {
+        height: 62px;
+    }
+
+    #hero {
+        padding: 82px 16px 40px;
+        gap: 28px;
+    }
+
+    #hero .containerHeadHiasan {
+        transform: scale(0.82);
+        margin-inline: -24px;
+    }
+
+    #hero .containerContent {
+        gap: 12px;
+    }
+
+    #hero .hero-title-line {
+        flex-wrap: nowrap;
+        gap: 5px;
+    }
+
+    #hero .hero-title-line h1 {
+        font-size: 1.65rem;
+    }
+
+    #hero .containerContent > p {
+        max-width: 340px;
+        margin-inline: auto;
+        font-size: 0.9rem;
+        line-height: 1.45;
+    }
+
+    #hero .containerBtnContent {
+        margin-top: 4px;
+        gap: 12px;
+    }
+
+    #hero .containerLeft,
+    #hero .containerRight {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 18px;
+    }
+
+    #hero .containerLeft > div,
+    #hero .containerRight > div {
+        max-width: 360px;
+        margin-inline: auto;
+        transform: none;
+    }
+}
